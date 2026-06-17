@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMG Detailing — Mobile Auto Detailing · St. Johns, FL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0A0F1E;
+      --navy-mid:  #111827;
+      --navy-card: #161D2E;
+      --gold:      #C9A84C;
+      --gold-light:#E4C46B;
+      --gold-dim:  #8A6F2E;
+      --cream:     #F5F0E8;
+      --muted:     #8892A4;
+      --white:     #FFFFFF;
+      --radius:    6px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(10,15,30,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 2.2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.55rem 1.3rem;
+      border-radius: var(--radius);
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, var(--navy) 52%, #0d1526 52%),
+        radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 65%);
+      z-index: 0;
+    }
+    .hero-stripe {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 48%;
+      background: linear-gradient(160deg, #101828 0%, #0d1a30 100%);
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.09) 0%, transparent 70%);
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 680px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+    .hero-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+    }
+    .hero-headline .line-gold { color: var(--gold); }
+    .hero-headline .line-outline {
+      -webkit-text-stroke: 2px rgba(255,255,255,0.25);
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.65);
+      max-width: 480px;
+      margin-bottom: 2.4rem;
+    }
+    .hero-sub strong { color: var(--white); font-weight: 500; }
+    .hero-actions {
+      display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-ghost {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--gold); }
+    .btn-ghost svg { transition: transform 0.2s; }
+    .btn-ghost:hover svg { transform: translateX(3px); }
+
+    .hero-badges {
+      display: flex; gap: 2.4rem;
+      margin-top: 3.6rem;
+      padding-top: 2.4rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .badge-item { }
+    .badge-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .badge-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 100px 5%; }
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.55);
+      max-width: 520px;
+    }
+    .section-header { margin-bottom: 3.6rem; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--navy-mid); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .service-card {
+      background: var(--navy-card);
+      padding: 2.4rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { background: #1a2236; }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon {
+      width: 44px; height: 44px;
+      margin-bottom: 1.4rem;
+      color: var(--gold);
+    }
+    .service-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 1.2rem;
+    }
+    .service-includes {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .service-includes li {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .service-includes li::before {
+      content: '';
+      display: block;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      flex-shrink: 0;
+    }
+    .service-tag {
+      position: absolute; top: 1.4rem; right: 1.4rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.12);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--navy); }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-block {
+      aspect-ratio: 4/5;
+      background: linear-gradient(145deg, #101828 0%, #1a2a40 100%);
+      border: 1px solid rgba(201,168,76,0.15);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-placeholder {
+      text-align: center;
+    }
+    .about-img-placeholder svg {
+      width: 80px; height: 80px;
+      color: var(--gold-dim);
+      opacity: 0.5;
+    }
+    .about-img-placeholder p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+      letter-spacing: 0.05em;
+    }
+    .about-accent {
+      position: absolute;
+      bottom: -16px; right: -16px;
+      width: 140px; height: 140px;
+      background: rgba(201,168,76,0.07);
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+    .about-stat-card {
+      position: absolute;
+      bottom: 2rem; left: -2rem;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 1.1rem 1.4rem;
+      min-width: 150px;
+    }
+    .about-stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+    .about-stat-text {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.15rem;
+    }
+    .about-text { }
+    .about-body {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.6);
+      margin-top: 1.4rem;
+    }
+    .about-body p + p { margin-top: 1.1rem; }
+    .about-body strong { color: var(--white); font-weight: 500; }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.4rem;
+    }
+    .pillar {
+      padding: 1.2rem 1.4rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.02);
+    }
+    .pillar-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .pillar-body {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.55;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--navy-mid); }
+    .gallery-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-bottom: 3.6rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .gallery-card {
+      background: var(--navy-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-card.featured {
+      grid-column: 1 / 3;
+      grid-row: 1;
+    }
+    .gallery-img {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #111d2e 0%, #1c2e44 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .gallery-card.featured .gallery-img { aspect-ratio: 21/9; }
+    .gallery-img-label {
+      text-align: center;
+    }
+    .gallery-img-label svg { color: var(--gold-dim); opacity: 0.4; width: 48px; height: 48px; }
+    .gallery-img-label p { font-size: 0.7rem; color: var(--muted); margin-top: 0.4rem; }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,15,30,0.8) 0%, transparent 50%);
+      display: flex; align-items: flex-end;
+      padding: 1rem 1.2rem;
+    }
+    .gallery-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .gallery-label .before { color: #ef4444; }
+    .gallery-label .after  { color: #4ade80; }
+    .gallery-label .divider { color: var(--muted); margin: 0 0.3rem; }
+    .gallery-desc {
+      padding: 1rem 1.2rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.55;
+    }
+    .gallery-note {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 2rem;
+      background: rgba(201,168,76,0.06);
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+    .gallery-note-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      color: var(--gold);
+    }
+    .gallery-note-body {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    /* ── FAQ ── */
+    #faq { background: var(--navy); }
+    .faq-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 0;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--white);
+      user-select: none;
+      gap: 1rem;
+    }
+    .faq-q:hover { color: var(--gold); }
+    .faq-icon {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      color: var(--gold);
+      transition: transform 0.25s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.5);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-bottom: 1.4rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy-mid); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info { }
+    .contact-items {
+      display: flex; flex-direction: column; gap: 1.6rem;
+      margin-top: 2rem;
+    }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+    .contact-item-icon svg { width: 18px; height: 18px; }
+    .contact-item-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+    }
+    .contact-item-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .contact-form { }
+    .form-group {
+      display: flex; flex-direction: column; gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group select option { background: #1a2236; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 0.4rem;
+    }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060A14;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 3rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex; gap: 1.6rem; list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 4%; }
+      .nav-links { display: none; }
+      section { padding: 70px 4%; }
+      .about-inner, .contact-inner, .faq-inner, .gallery-intro { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-stat-card { left: 0; bottom: 1rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-card.featured { grid-column: 1 / 3; }
+      .gallery-note { grid-column: 1 / 3; }
+      .hero-badges { gap: 1.6rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-pillars { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card.featured { grid-column: 1; }
+      .gallery-note { grid-column: 1; }
+      .services-grid { gap: 1px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TMG<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Mobile Auto Detailing · St. Johns, FL</div>
+    <h1 class="hero-headline">
+      <span class="line-gold">Your Car.</span><br>
+      Our<br>
+      <span class="line-outline">Craft.</span>
+    </h1>
+    <p class="hero-sub">
+      Premium mobile detailing that comes to <strong>your driveway</strong> in St. Johns and surrounding areas.
+      Showroom results without the trip — because your time matters as much as your vehicle.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Detail</a>
+      <a href="#services" class="btn-ghost">
+        View Services
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge-item">
+        <div class="badge-num">500+</div>
+        <div class="badge-label">Vehicles Detailed</div>
+      </div>
+      <div class="badge-item">
+        <div class="badge-num">5★</div>
+        <div class="badge-label">Average Rating</div>
+      </div>
+      <div class="badge-item">
+        <div class="badge-num">100%</div>
+        <div class="badge-label">Mobile Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">What We Offer</div>
+    <h2 class="section-title">Detailing Packages</h2>
+    <p class="section-sub">From a quick refresh to a full paint correction, every package is performed with professional-grade products and obsessive attention to detail.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-tag">Most Popular</div>
+      <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M9 17H5a2 2 0 01-2-2V9a2 2 0 012-2h14a2 2 0 012 2v6a2 2 0 01-2 2h-4M9 17l-3 4m9-4l3 4M9 17h6"/>
+      </svg>
+      <div class="service-name">Essential Shine</div>
+      <p class="service-desc">Our entry-level package — a thorough exterior hand wash, dry, and interior vacuum. Perfect for regular maintenance between full details.</p>
+      <ul class="service-includes">
+        <li>Full exterior hand wash & dry</li>
+        <li>Wheel & tire cleaning</li>
+        <li>Window cleaning (exterior)</li>
+        <li>Interior vacuum & wipe-down</li>
+        <li>Door jamb cleaning</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+      </svg>
+      <div class="service-name">Full Detail</div>
+      <p class="service-desc">The complete treatment — inside and out. This is what we do best: a thorough, systematic clean that covers every surface of your vehicle.</p>
+      <ul class="service-includes">
+        <li>Everything in Essential Shine</li>
+        <li>Full interior deep clean & shampoo</li>
+        <li>Leather conditioning</li>
+        <li>Engine bay cleaning (optional)</li>
+        <li>Tire dressing & trim restoration</li>
+        <li>Clay bar decontamination</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+      </svg>
+      <div class="service-name">Paint Correction</div>
+      <p class="service-desc">For vehicles with swirl marks, light scratches, or oxidation. We use professional-grade compounders and polishers to restore your paint's true depth and gloss.</p>
+      <ul class="service-includes">
+        <li>Single or two-stage correction</li>
+        <li>Paint decontamination wash</li>
+        <li>Machine polish & compound</li>
+        <li>Pre-sealant wipe-down</li>
+        <li>Protection layer applied</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <div class="service-name">Ceramic Coating</div>
+      <p class="service-desc">Long-term protection that bonds to your clear coat, repelling water, UV rays, and environmental contaminants. The smartest investment you can make in your vehicle's finish.</p>
+      <ul class="service-includes">
+        <li>Full paint decontamination</li>
+        <li>Single-stage polish</li>
+        <li>Professional-grade ceramic application</li>
+        <li>Hydrophobic top coat</li>
+        <li>2–5 year protection warranty</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+      </svg>
+      <div class="service-name">Interior Deep Clean</div>
+      <p class="service-desc">Got kids, pets, or just a busy life? Our intensive interior service tackles stains, odors, and built-up grime that a regular vacuum can't touch.</p>
+      <ul class="service-includes">
+        <li>Hot water extraction shampoo</li>
+        <li>Stain & odor treatment</li>
+        <li>Headliner cleaning</li>
+        <li>Air vent detailing</li>
+        <li>Full leather or fabric conditioning</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+      </svg>
+      <div class="service-name">Fleet & Commercial</div>
+      <p class="service-desc">Regularly maintaining your business vehicles? We offer scheduled fleet programs for companies in the St. Johns corridor — competitive rates, consistent quality, zero hassle.</p>
+      <ul class="service-includes">
+        <li>Flexible scheduling</li>
+        <li>Volume pricing available</li>
+        <li>On-site at your facility</li>
+        <li>Invoicing for businesses</li>
+        <li>Cars, trucks & vans</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-img-block">
+        <div class="about-img-placeholder">
+          <svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <p>Your photo here</p>
+        </div>
+      </div>
+      <div class="about-accent"></div>
+      <div class="about-stat-card">
+        <div class="about-stat-num">5+</div>
+        <div class="about-stat-text">Years Serving<br>St. Johns County</div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-eyebrow reveal">Our Story</div>
+      <h2 class="section-title reveal">Built on Craft.<br>Rooted in St. Johns.</h2>
+      <div class="about-body reveal">
+        <p>TMG Detailing was founded right here in <strong>St. Johns, Florida</strong> — not as a franchise, not as a side hustle, but as a serious detailing operation built around one belief: your vehicle deserves professional care without the inconvenience of driving it to a shop.</p>
+        <p>We show up fully equipped — water, power, products, everything — and work on your vehicle wherever it lives: your driveway, your office, your garage. Our clients across <strong>Fruit Cove, Julington Creek, Switzerland, and Nocatee</strong> trust us because we treat every car like it's the only one we're working on that day.</p>
+        <p>We use <strong>professional-grade products only</strong> — no big-box shortcuts — and every service is backed by our satisfaction guarantee.</p>
+      </div>
+      <div class="about-pillars reveal">
+        <div class="pillar">
+          <div class="pillar-title">We Come to You</div>
+          <div class="pillar-body">Fully self-sufficient. We bring our own water and power — no hookups needed.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Pro Products Only</div>
+          <div class="pillar-body">Gyeon, Koch Chemie, Carpro — the same products trusted by top detailers nationwide.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Satisfaction Backed</div>
+          <div class="pillar-body">Not happy? We'll make it right. Every time, no questions asked.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Locally Owned</div>
+          <div class="pillar-body">A real business in your community — not a corporate chain.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-intro">
+    <div>
+      <div class="section-eyebrow reveal">Results</div>
+      <h2 class="section-title reveal">Before &amp; After</h2>
+    </div>
+    <p class="section-sub reveal" style="padding-top:1rem;">Real vehicles. Real results. Every photo below is from an actual client's car serviced here in St. Johns County — no stock images, no filters.</p>
+  </div>
+
+  <div class="gallery-grid reveal">
+
+    <div class="gallery-card featured">
+      <div class="gallery-img">
+        <div class="gallery-img-label">
+          <svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" width="56" height="56"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p>Featured transformation photo</p>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-label">
+          <span class="before">Before</span>
+          <span class="divider">→</span>
+          <span class="after">After</span>
+          &nbsp;·&nbsp; Full Detail + Paint Correction
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <div class="gallery-img">
+        <div class="gallery-img-label">
+          <svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" width="40" height="40"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p>Interior photo</p>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-label"><span class="after">After</span> · Interior Deep Clean</div>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <div class="gallery-img">
+        <div class="gallery-img-label">
+          <svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" width="40" height="40"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p>Ceramic coating photo</p>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-label"><span class="after">After</span> · Ceramic Coating</div>
+      </div>
+    </div>
+
+    <div class="gallery-note">
+      <div class="gallery-note-title">Follow Our Work</div>
+      <div class="gallery-note-body">We document every detail on Instagram — before, during, and after. Every vehicle tells a different story. Some walk in rough. All leave right.<br><br>Follow <strong style="color:var(--gold)">@tmgdetailing</strong> to see our latest work from around St. Johns County.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div>
+      <div class="section-eyebrow reveal">Common Questions</div>
+      <h2 class="section-title reveal">FAQ</h2>
+      <p class="section-sub reveal" style="margin-top:1rem;">Still have a question? Text or call us — we're happy to talk through exactly what your vehicle needs.</p>
+    </div>
+
+    <div class="faq-list reveal">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do I need to provide water or electricity?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="faq-a">
+          Nope — we're completely self-contained. Our van is stocked with a water tank, generator, and all the equipment we need. All we need is enough space to work around your vehicle comfortably.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          How long does a detail take?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="faq-a">
+          Depends on the package and your vehicle's condition. An Essential Shine typically runs 1.5–2 hours. A Full Detail is 3–5 hours. Paint Correction and Ceramic Coating can take a full day. We'll give you a time estimate when you book.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What areas do you service?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="faq-a">
+          We're based in St. Johns and serve the surrounding areas including Fruit Cove, Julington Creek, Mandarin, Nocatee, Switzerland, Ponte Vedra, and parts of southern Duval County. Not sure if you're in our range? Just ask — we're flexible.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Can you detail in my apartment complex or office?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="faq-a">
+          In most cases, yes. Since we're fully self-contained, all we typically need is a regular parking spot. Some complexes have rules about commercial vehicles — if you're unsure, give us a heads-up and we'll work it out together.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Is ceramic coating worth it in Florida?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="faq-a">
+          Honestly, yes — especially in Florida. Our intense UV exposure, afternoon downpours, and humidity are tough on clear coat. Ceramic coating bonds to the paint and dramatically reduces UV oxidation, water spotting, and contaminant buildup. It's a multi-year investment that protects what you've already spent on your car.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          How do I book and what's your payment process?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="faq-a">
+          Fill out the contact form below or give us a call/text. We'll confirm availability, talk through your vehicle, and lock in a date. Payment is collected at completion — we accept cash, card, Venmo, and Zelle. No deposit required for standard packages.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-eyebrow reveal">Get in Touch</div>
+      <h2 class="section-title reveal">Book Your Detail</h2>
+      <p class="section-sub reveal" style="margin-top:1rem;">Ready for a cleaner car? Send us a message and we'll get back to you within a few hours. Or just text us directly — we're local and we respond fast.</p>
+
+      <div class="contact-items reveal">
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Phone / Text</div>
+            <div class="contact-item-value">(904) 555-0192</div>
+            <div class="contact-item-note">Fastest response — text preferred</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">hello@tmgdetailing.com</div>
+            <div class="contact-item-note">We respond within a few hours</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Service Area</div>
+            <div class="contact-item-value">St. Johns & Surrounding Areas</div>
+            <div class="contact-item-note">Fruit Cove · Nocatee · Mandarin · Ponte Vedra · Switzerland</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Hours</div>
+            <div class="contact-item-value">Monday – Saturday, 8am – 6pm</div>
+            <div class="contact-item-note">Sunday appointments available on request</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="John" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Smith" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone / Text</label>
+          <input type="tel" id="phone" placeholder="(904) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@email.com" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="vehicle">Vehicle (Year / Make / Model)</label>
+        <input type="text" id="vehicle" placeholder="e.g. 2021 Ford F-150" />
+      </div>
+      <div class="form-group">
+        <label for="service">Service Interested In</label>
+        <select id="service">
+          <option value="" disabled selected>Select a package</option>
+          <option>Essential Shine</option>
+          <option>Full Detail</option>
+          <option>Interior Deep Clean</option>
+          <option>Paint Correction</option>
+          <option>Ceramic Coating</option>
+          <option>Fleet / Commercial</option>
+          <option>Not sure — help me choose</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="notes">Anything We Should Know?</label>
+        <textarea id="notes" placeholder="Pet hair, heavy staining, a specific event deadline — the more you tell us, the better we can help."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send Booking Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TMG<span>.</span></div>
+  <p class="footer-copy">© 2025 TMG Detailing · St. Johns, FL · All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Form
+  function handleSubmit() {
+    const name = document.getElementById('fname').value.trim();
+    if (!name) { alert('Please fill out your name to continue.'); return; }
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Request Sent! We\'ll be in touch soon.';
+    btn.style.background = '#4ade80';
+    btn.style.color = '#0a0f1e';
+    btn.disabled = true;
+  }
+</script>
+
+</body>
+</html>
